@@ -1,6 +1,6 @@
-const {zmq, lineaOrdenes, traza, error, adios, creaPuntoConexion} = require('../tsr')
+const {zmq, lineaOrdenes, traza, error, adios, creaPuntoConexion, conecta} = require('../tsr')
 const ans_interval = 2000 // deadline to detect worker failure
-lineaOrdenes("frontendPort backendPort")
+lineaOrdenes("frontendPort backendPort loggerHost loggerPort")
 
 let failed   = {}	// Map(worker:bool) failed workers has an entry
 let working  = {}	// Map(worker:timeout) timeouts for workers executing tasks
@@ -8,6 +8,9 @@ let ready    = []	// List(worker) ready workers (for load-balance)
 let pending  = []	// List([client,message]) requests waiting for workers
 let frontend = zmq.socket('router')
 let backend  = zmq.socket('router')
+let slogger   = zmq.socket('push')
+
+slogger.send ("broker starts")
 
 function dispatch(client, message) {
 	traza('dispatch','client message',[client,message])
@@ -17,7 +20,7 @@ function dispatch(client, message) {
 function new_task(worker, client, message) {
 	traza('new_task','client message',[client,message])
 	working[worker] = setTimeout(()=>{failure(worker,client,message)}, ans_interval)
-	backend.send([worker,'', client, message])
+	backend.send([worker,'', client,message])
 }
 function failure(worker, client, message) {
 	traza('failure','client message',[client,message])
@@ -37,7 +40,7 @@ function backend_message(worker, sep, client, message) {
 	}
 	if (pending.length) new_task(worker, ...pending.shift())
 	else ready.push(worker)
-	if (client+"") frontend.send([client,'',message])
+	if (client) frontend.send([client,'',message])
 }
 
 frontend.on('message', frontend_message)
@@ -48,3 +51,4 @@ frontend.on('error'  , (msg) => {error(`${msg}`)})
  
 creaPuntoConexion(frontend, frontendPort)
 creaPuntoConexion( backend,  backendPort)
+conecta(slogger, loggerHost, loggerPort)

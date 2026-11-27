@@ -1,7 +1,12 @@
 const {zmq, lineaOrdenes, traza, error, adios, conecta} = require('../tsr')
 lineaOrdenes("id brokerHost brokerPort")
+
 let req = zmq.socket('req')
+
+// Connection ID as specified as argument. If we specify "NH", id will be created based on own hostname
+id = (id=="HN") ? "WOR_"+require('os').hostname() : id 
 req.identity = id
+
 conecta(req, brokerHost, brokerPort)
 req.send(['','']) // Worker registers: No client, no reply message
 
