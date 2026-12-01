@@ -55,7 +55,7 @@ int main(int argc, char *argv[])
       mb,         /* Block size (i.e. number of rows per process) */
       mLoc,       /* Number of local rows in this process (<= mb) */
       n2,         /* = mb*num_procs */
-      tama, sz, proc;
+      tama, sz; // proc unused with all to all COMMUNICATIONS
   char opcion;
   double t;
   double *M, *Mloc, *x, *xloc, *v, *vloc, norma, aux;
@@ -135,24 +135,9 @@ int main(int argc, char *argv[])
   /* COMMUNICATIONS */
   /* Distribute M and v by blocks of rows (mb rows for each process)
    * and send the initial x to all */
-  if (me == 0) {
-    /* For process 0, copy the data */
-    for (i = 0; i < mb; i++) {
-      for (j = 0; j < n; j++)
-        Mloc(i, j) = M(i, j);
-      vloc[i] = v[i];
-    }
-    /* For other processes, send the data */
-    for (proc = 1; proc < num_procs; proc++) {
-      MPI_Send(&M[proc*sz], sz, MPI_DOUBLE, proc, 13, MPI_COMM_WORLD);
-      MPI_Send(&v[proc*mb], mb, MPI_DOUBLE, proc, 89, MPI_COMM_WORLD);
-      MPI_Send(x, n, MPI_DOUBLE, proc, 25, MPI_COMM_WORLD);
-    }
-  } else {
-    MPI_Recv(Mloc, sz, MPI_DOUBLE, 0, 13, MPI_COMM_WORLD, MPI_STATUS_IGNORE);
-    MPI_Recv(vloc, mb, MPI_DOUBLE, 0, 89, MPI_COMM_WORLD, MPI_STATUS_IGNORE);
-    MPI_Recv(x, n, MPI_DOUBLE, 0, 25, MPI_COMM_WORLD, MPI_STATUS_IGNORE);
-  }
+  MPI_Scatter(M, sz, MPI_DOUBLE, Mloc, sz, MPI_DOUBLE, 0, MPI_COMM_WORLD);
+  MPI_Scatter(v, mb, MPI_DOUBLE, vloc, mb, MPI_DOUBLE, 0, MPI_COMM_WORLD);
+  MPI_Bcast(x, n, MPI_DOUBLE, 0, MPI_COMM_WORLD);
 
   mLoc = n - me * mb;
   if (mLoc > mb)
@@ -171,24 +156,7 @@ int main(int argc, char *argv[])
     /* Prepare for next iteration. Form the complete vector x (x)
      * by assembling the fragments of x (xloc) in each process,
      * and replicate it in all the processes */
-    if (me == 0) {
-      /* Put all the fragments of x in their place */
-      /* The first fragment is mine, so copy it */
-      for (i = 0; i < mb; i++)
-        x[i] = xloc[i];
-      /* The rest of the fragments must be received from other processes */
-      for (proc = 1; proc < num_procs; proc++)
-        MPI_Recv(&x[proc*mb], mb, MPI_DOUBLE, proc, 49,
-                 MPI_COMM_WORLD, MPI_STATUS_IGNORE);
-      /* Send the complete x to everyone */
-      for (proc = 1; proc < num_procs; proc++)
-        MPI_Send(x, n, MPI_DOUBLE, proc, 53, MPI_COMM_WORLD);
-    } else {
-      /* Send my fragment of x */
-      MPI_Send(xloc, mb, MPI_DOUBLE, 0, 49, MPI_COMM_WORLD);
-      /* Receive the complete vector x */
-      MPI_Recv(x, n, MPI_DOUBLE, 0, 53, MPI_COMM_WORLD, MPI_STATUS_IGNORE);
-    }
+    MPI_Allgather(xloc, mb, MPI_DOUBLE, x, mb, MPI_DOUBLE, MPI_COMM_WORLD);
   } /* end of the iter loop */
 
 #define ABS(a) ((a) >= 0 ? (a) : -(a))
@@ -200,14 +168,12 @@ int main(int argc, char *argv[])
   /* COMMUNICATIONS */
   /* Compute the 1-norm of the complete x from the 1-norm of each fragment,
    * i.e. compute the sum of the local norms, leaving the result in process 0 */
-  if (me == 0) {
-    for (proc = 1; proc < num_procs; proc++) {
-      MPI_Recv(&aux, 1, MPI_DOUBLE, proc, 65, MPI_COMM_WORLD, MPI_STATUS_IGNORE);
-      norma += aux;
-    }
-  } else {
-    MPI_Send(&norma, 1, MPI_DOUBLE, 0, 65, MPI_COMM_WORLD);
-  }
+  /* ERROR CORREGIDO: MPI_Reduce es colectiva; estaba dentro del bucle de
+   * rank 0 y los demas hacian MPI_Send, asi que nunca coincidian.
+   * Ahora la llaman todos una vez y solo el rank 0 usa el resultado. */
+  MPI_Reduce(&norma, &aux, 1, MPI_DOUBLE, MPI_SUM, 0, MPI_COMM_WORLD);
+  if (me == 0)
+    norma = aux;
 
   t = MPI_Wtime() - t;
 
