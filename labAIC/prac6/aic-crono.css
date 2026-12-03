@@ -1,0 +1,131 @@
+/* Cronograma */
+
+.crono-container {
+    height: calc(100vh - 120px); /* altura máxima visible */
+    width: calc(100% - 4px);
+    margin: 0;
+    overflow-x: auto; /* scroll horizontal */
+    overflow-y: auto; /* scroll vertical */
+    border: 1px solid #ccc;
+}
+
+.crono-container.compact {
+    max-height: calc(70vh - 120px);
+}
+
+.crono-column {
+    max-width: calc(58vw - 4px);
+}
+
+.crono-column .crono-container {
+    width: calc(58vw - 4px);
+}
+
+.summary-column {
+    max-width: calc(42vw - 4px);
+}
+
+.crono {
+    border-collapse: separate; /* Para que no se vean las celdas pasar por debajo */
+    border-spacing: 0;
+    background: white;
+}
+
+.crono-table th, .crono-table td {
+    text-align: center;
+    border-right: 1px solid #ddd;
+    border-bottom: 1px solid #ddd;
+    padding: 4px 2px;
+}
+
+.crono-table td {
+    min-width: 1.8em;
+}
+
+.crono-table thead th {
+    position: sticky;
+    top: 0;
+    background: #ccddff;
+    z-index: 3; /* para que quede por encima */
+}
+
+.crono-table thead th.address {
+    left: 0;
+    width: 70px;
+    min-width: 70px;
+    max-width: 70px;
+    z-index: 4; /* para que quede por encima */
+}
+
+.crono-table thead th.instruc {
+    left: 76px;
+    width: 14em;
+    min-width: 14em;
+    max-width: 14em;
+    z-index: 5; /* para que quede por encima */
+}
+
+.crono-table tbody th {
+    position: sticky;
+    font-weight: normal;
+}
+
+.crono-table tbody th.address {
+    left: 0;
+    z-index: 2;
+    width: 70px;
+    min-width: 70px;
+    max-width: 70px;
+}
+
+.crono-table tbody th.instruc {
+    left: 76px;
+    z-index: 3;
+    width: 14em;
+    min-width: 14em;
+    max-width: 14em;
+    white-space: nowrap;
+    text-align: left;
+    padding-left: 4px;
+}
+
+.crono-table td small {
+    font-size: 80%;
+}
+
+.crono-table td i {
+    color: #666;
+}
+
+.crono-table td.issue {
+    color: darkgoldenrod;
+    font-weight: bold;
+}
+.crono-table td.exec {
+    color: darkcyan;
+    font-weight: bold;
+}
+.crono-table td.wb {
+    color: darkblue;
+    font-weight: bold;
+}
+.crono-table td.commit {
+    color: darkgreen;
+    font-weight: bold;
+}
+.crono-table td.cancelled {
+    color: darkred;
+    font-weight: bold;
+    text-decoration: none !important;
+}
+.crono-table td.exception {
+    color: red;
+}
+.crono-table td.bus {
+    background-color: #f0b0b0;
+}
+.crono-table td.queued {
+    font-style: italic;
+}
+.crono-table td.accessing {
+}

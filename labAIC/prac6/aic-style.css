@@ -1,0 +1,309 @@
+
+html, body, table {
+    font-family: Courier, Times, serif;
+    font-size: 10pt;
+    line-height: 100%;
+}
+
+body {
+    margin: 0;
+    padding-bottom: 16px;
+    background: #fff;
+}
+
+.info, .estado, .crono, .estado, .predictor, .memoria {
+    padding: 8px;
+}
+
+.summary {
+    margin-top: 8px;
+}
+
+div p:first-of-type {
+    margin-top: 0;
+}
+
+address {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    display: block;
+    width: 100%;
+    padding: 4px 8px;
+    border-top: 1px solid #aaa;
+    background-color: #eee;
+    z-index: 999;
+}
+
+table {
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+table.data {
+    border-top: 1px solid #ccc;
+    border-left: 1px solid #ccc;
+}
+
+table.data th, table.data td {
+    border-bottom: 1px solid #ccc;
+    border-right: 1px solid #ccc;
+    text-align: center;
+}
+
+/* Navigation */
+
+.nav {
+    position: sticky;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: #eee;
+    border-bottom: 1px solid #aaa;
+    padding: 4px 10px;
+    opacity: 1;
+    z-index: 999;
+}
+
+.nav a, .nav span {
+    display: inline-block;
+    padding: 4px 8px;
+    text-align: center;
+    text-decoration: none;
+    font-weight: 600;
+    margin: 0 2px;
+}
+
+.nav a.section, .nav span.section {
+    width: 6em;
+    border-radius: 2px;
+    background-color: #cfd;
+    color: black;
+    border: 1px solid #262;
+}
+
+.nav .section.index, .nav .section.final {
+    background-color: #cdf;
+}
+
+.nav span.section {
+    color: #888;
+    border-color: #444;
+}
+
+.nav a.section:hover {
+    color: #128;
+    background-color: #8cf;
+}
+
+.nav a.cycle, .nav span.cycle {
+    width: 2em;
+    border-radius: 6px;
+}
+
+.nav a.cycle {
+    background-color: #cde;
+    color: black;
+    border: 1px solid #222;
+    transition: background-color 0.2s, transform 0.2s, border-color 0.2s;
+}
+
+.nav span.cycle {
+    background-color: #cde;
+    color: #888;
+    border: 1px solid #444;
+}
+
+.nav a.cycle:hover {
+    background-color: #c3ccd7;        /* un poco más oscuro al pasar el mouse */
+    border-color: #000;
+    transform: translateY(-1px);    /* Efecto ligero de elevación */
+}
+
+.nav a.cycle:active {
+    background-color: #b7c1cd;      /* Color al presionar */
+    transform: translateY(0);       /* Vuelve al nivel */
+}
+
+.summary-column {
+    max-width: calc(42vw - 4px);
+}
+
+.summary .row {
+    min-height: 10vh;
+}
+
+.field {
+    display: inline-block;
+    font-size: 90%;
+    height: 1.1em;
+    text-align: center;
+    padding: 4px 0 0 0;
+    border: 1px solid black
+}
+
+/* Configuración */
+
+table.config th, table.config td {
+    padding-top: 0.3em;
+    padding-left: 0.3em;
+    white-space: nowrap;
+}
+
+table.config th {
+    background-color: #ccddff;
+    text-align: left;
+    font-weight: normal;
+}
+
+table.config td, table.stats td {
+    background-color: #eeeeee;
+}
+
+table.config td.header {
+    background-color: #ddeeff;
+    min-width: 12em;
+    text-align: left;
+}
+
+table.config td.text {
+    text-align: left;
+    min-width: 16em;
+}
+
+table.config th.value, table.config td.value {
+    text-align: center;
+    width: 6em;
+    padding-left: 0.3em;
+    padding-right: 0.3em;
+}
+
+table.stats th {
+    background-color: #ccddff;
+    padding-left: 0.3em;
+    padding-right: 0.3em;
+    font-weight: normal;
+}
+
+table.stats td {
+    text-align: center;
+}
+
+/* Jerarquía de memoria */
+
+.cache th, .memoria th {
+    background-color: #ccddff;
+    padding: 0.3em 0.3em 0.1em 0.3em;
+    width: 2.5em;
+    white-space: nowrap;
+}
+
+.cache th.time, .memoria th.time {
+    padding: 0.3em 0.5em 0.1em 0.5em;
+}
+
+.cache td, .memoria td {
+    text-align: center;
+    white-space: nowrap;
+}
+
+.cache tr, .memoria tr {
+    background-color: #eee;
+}
+
+.cache td.blocked, .memoria td.blocked {
+    font-style: italic;
+}
+
+/* Estado */
+
+td.address {
+    text-align: left;
+    white-space: nowrap;
+    padding: 0.1em 0.5em;
+    background-color: #ddeeff;
+}
+
+table.oper {
+    margin-top: 0.3em;
+}
+
+th.index {
+    min-width: 6em;
+}
+
+th.address {
+    min-width: 6em;
+}
+
+th.oper {
+    min-width: 6em;
+}
+
+th.state {
+    min-width: 10em;
+}
+
+th.signal {
+    min-width: 5em;
+}
+
+td.code {
+    white-space: nowrap;
+    font-size: 75%;
+}
+
+td.cancelled {
+    text-decoration: line-through;
+}
+
+td {
+    white-space: nowrap;
+    padding: 4px 3px 2px;
+}
+
+.old td, td.old {
+    color: #aaa;
+    font-style: italic;
+}
+
+.data td.now {
+    font-weight: bold;
+    padding: 3px 2px 1px;
+}
+
+.data td.now.issue {
+    color: darkgoldenrod;
+    border: 1px solid darkgoldenrod;
+}
+
+.data td.now.exec {
+    color: darkcyan;
+    border: 1px solid darkcyan;
+}
+
+.data td.now.wb {
+    color: darkblue;
+    border: 1px solid darkblue;
+}
+
+.data td.now.commit {
+    color: darkgreen;
+    border: 1px solid darkgreen;
+}
+
+.data .td.now sub {
+    color: #888;
+    margin-left: 0.3em;
+    vertical-align: baseline;
+}
+
+.data .old td.now, td.old.now {
+    color: darkorange !important;
+    text-decoration: line-through;
+    font-weight: normal;
+    padding: 3px;
+    border: none;
+    border-bottom: 1px solid #ccc;
+    border-right: 1px solid #ccc;
+}

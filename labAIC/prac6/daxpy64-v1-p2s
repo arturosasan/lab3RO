@@ -1,0 +1,78 @@
+[34m    ____  _          _    __                            
+   / __ \(_)________| |  / /           ____  ____  ____ 
+  / /_/ / / ___/ ___/ | / /  ______   / __ \/ __ \/ __ \
+ / _, _/ (__  ) /__ | |/ /  /_____/  / /_/ / /_/ / /_/ /
+/_/ |_/_/____/\___/ |___/            \____/\____/\____/ 
+[0m
+[32mRiscV-ooo[0m version [33m1.4.1[0m 2026-11-25
+
+*** CONFIGURACIÓN ***
+
+  Grado superescalar: 
+        ISSUE:        1
+        BUSES:        1
+        COMMIT:       1
+  Reorder Buffer:     128
+  E.R. Enteros:       32
+  E.R. Suma/Resta:    16
+  E.R. Mult/Div:      16
+  Buffer carga:       16
+  Buffer almacen.:    16
+  Tipo predictor:     BTB 2 bits con saturación
+  Buffer predictor:   2
+  Registros:          32
+
+                    Cantidad   Latencia  Tipo
+                    --------   --------  ----
+  Oper. Suma/Resta:    1           4     CONV
+  Oper. Mult/Div:      1           7     CONV
+  Oper. Enteros:       1           1     CONV
+  Oper. Memoria:       1           2     CONV
+
+  Cache L1I: perfecta
+  Cache L1D: perfecta
+  Cache L2: inactiva
+  Memoria principal: inactiva (nivel L1 perfecto)
+
+*** MEMORIA ***
+
+begin  end    size  region
+------ ------ ----- -------------------------
+000000-001000 01000 [reserved]
+001000-001040 00040 [text]
+001000-001040 00040     [<daxpy64.s> : text]
+002000-002608 00608 [data]
+002000-002608 00608     [<daxpy64.s> : data]
+00fff8-010000 00008 [stack]
+
+*** EJECUCIÓN ***
+
+ecall 10: Programa terminado
+
+*** ESTADISTICAS ***
+
+Ciclos:               622
+Instrucciones:        583
+CPI / IPC:           1.07 / 0.94
+Ops C.F:              128
+Ops C.F./ciclo:      0.21
+Saltos:
+    Encontrados:       64
+    Ejecutados:        64
+    Acertados:         62
+
+Ocupación de recursos:
+               Max / TAM  % max  % med
+  RS Enteros:    3 /  32   (  9% -   4%)
+  RS S/R C.F.:   2 /  16   ( 12% -  10%)
+  RS M/D C.F.:   2 /  16   ( 12% -   7%)
+  RS Carga:      3 /  16   ( 18% -   8%)
+  RS Almac.:     3 /  16   ( 18% -  12%)
+  Op Enteros:    0 /   1   (  0% -   0%)
+  Op S/R C.F.:   1 /   1   (100% -  31%)
+  Op M/D C.F.:   1 /   1   (100% -  62%)
+  Op Mem (AC):   0 /   1   (  0% -   0%)
+  Op Mem:        1 /   1   (100% -  31%)
+  RB:           17 / 128   ( 13% -  12%)
+
+
