@@ -1,4 +1,4 @@
-const {zmq, lineaOrdenes, traza, error, adios, creaPuntoConexion} = require('../tsr')
+const {zmq, lineaOrdenes, traza, error, adios, creaPuntoConexion, conecta, ponLogger} = require('../tsr')
 lineaOrdenes("loggerPort filename")
 // logger in NodeJS
 // First argument is port number for incoming messages
@@ -7,5 +7,9 @@ lineaOrdenes("loggerPort filename")
 const fs = require('fs');
 let log = zmq.socket('pull')
 
-creaPuntoConexion(log, loggerPort)
+let slogger = zmq.socket('push')
+conecta(slogger, loggerHost, loggerPort)
+
+ponLogger(slogger)
+
 log.on('message', (text) => {fs.appendFileSync(filename, text+'\n')})

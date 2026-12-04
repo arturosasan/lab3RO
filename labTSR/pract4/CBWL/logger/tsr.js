@@ -16,10 +16,16 @@ function lineaOrdenes(params) {	//Comprobacion de parametros en linea de órdene
 	for (let a in args) {console.log(`\t${args[a]}\t|${global[args[a]]}|`)}
 }
 
+let slogger = null
+function ponLogger(s) {slogger = s}
+
 function traza(f,names,value) { //muestra los argumentos al invocar la función f
+	let txt = `funcion ${f}`
 	console.log(`funcion ${f}`)
 	var args = names.split(" ")
 	for (let a in args) console.log(`\t${args[a]}\t|${value[a]}|`)
+	console.log(txt)
+	if (slogger) slogger.send(texto)
 }
 
 function adios(sockets, despedida) {		//cierra la conexión y el proceso
@@ -43,4 +49,4 @@ function conecta(socket,ip,port) {
 	socket.connect(`tcp://${ip}:${port}`)
 }
 
-module.exports = {zmq, error, lineaOrdenes, traza, adios, creaPuntoConexion, conecta}
+module.exports = {zmq, error, lineaOrdenes, traza, adios, creaPuntoConexion, conecta, ponLogger}

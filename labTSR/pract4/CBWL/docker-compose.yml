@@ -25,6 +25,8 @@ services:
     environment:
       - LOGGER_HOST=log
       - LOGGER_PORT=9995
+    ports:
+      - "9998:9998"
   log:
     image: logger
     build: ./logger/
@@ -32,6 +34,6 @@ services:
       - "9995"
     volumes:
 # /tmp/logger.log DIRECTORY must exist on host and writeable
-      - /tmp/logger.log:/tmp/cbwlog
+      - /tmp/milog:/tmp/cbwlog
     environment:
       - LOGGER_DIR=/tmp/cbwlog
